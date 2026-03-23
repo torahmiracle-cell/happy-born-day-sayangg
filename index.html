@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Enchanted to Meet You, Arwenda ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; font-family: 'Poppins', sans-serif;
+            background: #fdf2f8; /* Soft Lover Pink */
+        }
+
+        /* --- Opening Overlay --- */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, #ffffff 0%, #fbcfe8 100%);
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 999; transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #overlay.fade-out { transform: scale(1.5); opacity: 0; pointer-events: none; }
+
+        .gift-box { font-size: 85px; cursor: pointer; animation: sway 3s ease-in-out infinite; }
+        .tap-text { margin-top: 20px; font-size: 0.75rem; color: #db2777; letter-spacing: 3px; font-weight: 600; text-transform: uppercase; text-align: center; }
+
+        /* --- Main Content --- */
+        .container {
+            width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f9a8d4 100%);
+            padding: 15px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 45px 25px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(219, 39, 119, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            z-index: 10;
+        }
+
+        .card::-webkit-scrollbar { width: 4px; }
+        .card::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 10px; }
+
+        .header-icon { font-size: 55px; margin-bottom: 10px; filter: drop-shadow(0 0 10px #f472b6); }
+        .sub-title { font-weight: 300; font-size: 0.9rem; color: #9d174d; margin: 0; letter-spacing: 1px; }
+
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.3rem, 9vw, 3.5rem);
+            color: #be185d;
+            margin: 10px 0 25px 0;
+            line-height: 1.1;
+        }
+
+        .long-msg {
+            font-size: 0.88rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .wish-section {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            border: 1px dashed #f472b6;
+        }
+
+        .wish-item {
+            font-size: 0.82rem;
+            margin-bottom: 12px;
+            display: flex;
+            color: #831843;
+            line-height: 1.5;
+        }
+
+        .wish-item b { margin-right: 10px; color: #ec4899; }
+
+        .quote-box {
+            font-style: italic;
+            color: #9d174d;
+            font-size: 0.85rem;
+            background: rgba(251, 207, 232, 0.4);
+            padding: 15px;
+            border-radius: 20px;
+            margin: 25px 0;
+        }
+
+        .closing {
+            font-weight: 600;
+            color: #be185d;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Animations --- */
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+
+        .particle {
+            position: absolute; pointer-events: none; z-index: 1;
+            animation: floatUp 4.5s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            15% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="loverSong" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay" onclick="playBirthdayMagic()">
+        <div class="gift-box">💘</div>
+        <div class="tap-text">A special gift for Arwenda<br><small>(Tap to open & play "Lover")</small></div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="header-icon">💗</div>
+            <p class="sub-title">"Can I go where you go?"</p>
+            <h1 class="name">Arwenda Tiara Walangitan</h1>
+            
+            <div class="long-msg">
+                Today is your day, a celebration of the wonderful person you've become. Just like the lyrics we love, you carry a special kind of magic that makes the world feel brighter and more colorful. As you step into this new year, I hope your life continues to be a beautiful masterpiece.
+            </div>
+
+            <div class="wish-section">
+                <div class="wish-item"><b>✨</b> May your heart always be a home for peace, laughter, and endless love.</div>
+                <div class="wish-item"><b>🦋</b> I hope every dream you've whispered to the stars finds its way to you this year.</div>
+                <div class="wish-item"><b>💖</b> May you find strength in every challenge and reasons to smile in every moment.</div>
+                <div class="wish-item"><b>🙏</b> Above all, may God's grace and blessings always guide and protect you.</div>
+            </div>
+
+            <div class="long-msg">
+                Thank you for being the amazing person you are. You deserve all the happiness in the world, and I'm so glad to celebrate this special moment of yours.
+            </div>
+
+            <div class="quote-box">
+                "And at every table, I'll save you a seat... Lover." 
+                <br>— <i>Happy Birthday, Arwenda!</i>
+            </div>
+
+            <div class="closing">
+                HAVE A MAGICAL DAY!<br>
+                With love and best wishes, ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playBirthdayMagic() {
+            // Sembunyikan overlay
+            document.getElementById('overlay').classList.add('fade-out');
+            
+            // Putar Lagu
+            const music = document.getElementById('loverSong');
+            music.play().catch(() => {
+                console.log("Pastikan file musik.mp3 sudah diupload ke GitHub agar lagu berputar!");
+            });
+            
+            // Jalankan partikel estetik
+            setInterval(createLoverParticle, 200);
+        }
+
+        function createLoverParticle() {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            // Variasi ikon bertema album Lover
+            const icons = ['💗', '✨', '💖', '🌸', '🦋', '🎈', '☁️'];
+            p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            p.style.bottom = "-50px";
+            p.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.body.appendChild(p);
+            setTimeout(() => { p.remove(); }, 4500);
+        }
+    </script>
+</body>
+</html>
